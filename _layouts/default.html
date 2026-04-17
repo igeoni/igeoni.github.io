@@ -73,20 +73,21 @@
       }
     })();
 
-    (function loadVisitorCounter() {
+    (async function loadVisitorCounter() {
       const el = document.getElementById('visitor-counter');
       if (!el) return;
       const today = new Date().toISOString().slice(0, 10);
-      const base = 'https://igeoni.goatcounter.com/counter/TOTAL';
-      el.innerHTML =
-        '<a class="vc-badge" href="https://igeoni.goatcounter.com" target="_blank" rel="noopener" title="Today">' +
-          '<span class="vc-label">Today</span>' +
-          '<img src="' + base + '.svg?start=' + today + '&style=count" alt="today">' +
-        '</a>' +
-        '<a class="vc-badge" href="https://igeoni.goatcounter.com" target="_blank" rel="noopener" title="Total">' +
-          '<span class="vc-label">Total</span>' +
-          '<img src="' + base + '.svg?style=count" alt="total">' +
-        '</a>';
+      const base = 'https://igeoni.goatcounter.com/counter/TOTAL.json';
+      try {
+        const [t, a] = await Promise.all([
+          fetch(base + '?start=' + today).then(r => r.json()),
+          fetch(base).then(r => r.json())
+        ]);
+        el.innerHTML =
+          '<span>Today <b>' + (t.count || 0) + '</b></span>' +
+          '<span class="vc-sep">·</span>' +
+          '<span>Total <b>' + (a.count || 0) + '</b></span>';
+      } catch (e) {}
     })();
   </script>
   <script data-goatcounter="https://igeoni.goatcounter.com/count"
