@@ -73,25 +73,17 @@
       }
     })();
 
-    (async function loadVisitorCounter() {
+    (function loadVisitorCounter() {
       const el = document.getElementById('visitor-counter');
       if (!el) return;
-      const CACHE = 'visitor_badge_svg';
       const SESSION = 'visitor_counted';
-      const INC_URL = 'https://hits.sh/igeoni.github.io.svg?view=today-total&style=flat-square&label=visitors&color=3b82f6&labelColor=555555';
-      try {
-        if (!sessionStorage.getItem(SESSION)) {
-          const res = await fetch(INC_URL);
-          const svg = await res.text();
-          localStorage.setItem(CACHE, svg);
-          sessionStorage.setItem(SESSION, '1');
-          el.innerHTML = svg;
-        } else {
-          el.innerHTML = localStorage.getItem(CACHE) || '';
-        }
-      } catch (e) {
-        el.innerHTML = '<img src="' + INC_URL + '" alt="visitors">';
-      }
+      const URL = 'https://hits.sh/igeoni.github.io.svg?view=today-total&style=flat-square&label=visitors&color=3b82f6&labelColor=555555';
+      if (sessionStorage.getItem(SESSION)) return;
+      sessionStorage.setItem(SESSION, '1');
+      const img = document.createElement('img');
+      img.alt = 'visitors';
+      img.src = URL;
+      el.appendChild(img);
     })();
   </script>
 </body>
