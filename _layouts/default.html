@@ -76,15 +76,20 @@
     (function loadVisitorCounter() {
       const el = document.getElementById('visitor-counter');
       if (!el) return;
-      const SESSION = 'visitor_counted';
-      const URL = 'https://hits.sh/igeoni.github.io.svg?view=today-total&style=flat-square&label=visitors&color=3b82f6&labelColor=555555';
-      if (sessionStorage.getItem(SESSION)) return;
-      sessionStorage.setItem(SESSION, '1');
-      const img = document.createElement('img');
-      img.alt = 'visitors';
-      img.src = URL;
-      el.appendChild(img);
+      const today = new Date().toISOString().slice(0, 10);
+      const base = 'https://igeoni.goatcounter.com/counter/TOTAL';
+      el.innerHTML =
+        '<a class="vc-badge" href="https://igeoni.goatcounter.com" target="_blank" rel="noopener" title="Today">' +
+          '<span class="vc-label">Today</span>' +
+          '<img src="' + base + '.svg?start=' + today + '&style=count" alt="today">' +
+        '</a>' +
+        '<a class="vc-badge" href="https://igeoni.goatcounter.com" target="_blank" rel="noopener" title="Total">' +
+          '<span class="vc-label">Total</span>' +
+          '<img src="' + base + '.svg?style=count" alt="total">' +
+        '</a>';
     })();
   </script>
+  <script data-goatcounter="https://igeoni.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

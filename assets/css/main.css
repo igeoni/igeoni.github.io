@@ -238,13 +238,31 @@ a { color: inherit; text-decoration: none; }
 .visitor-counter {
   display: flex;
   justify-content: center;
+  gap: 0.5rem;
   margin-top: 0.75rem;
+  font-size: 0.72rem;
 }
 
-.visitor-counter img,
-.visitor-counter svg {
-  height: 20px;
-  border-radius: 3px;
+.vc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted);
+  background: var(--accent-bg);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.vc-badge:hover { color: var(--accent); }
+
+.vc-label {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.vc-badge img {
+  height: 14px;
   display: block;
 }
 
