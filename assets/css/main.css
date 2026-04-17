@@ -234,9 +234,32 @@ a { color: inherit; text-decoration: none; }
 .gnb svg { flex-shrink: 0; opacity: 0.6; }
 .gnb a.active svg { opacity: 1; }
 
+/* Visitor counter */
+.visitor-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.visitor-counter img {
+  height: 20px;
+  border-radius: 3px;
+}
+
+.visitor-counter + .sidebar-footer { margin-top: 1rem; }
+
+/* Comments */
+.comments {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
 /* Sidebar footer */
 .sidebar-footer {
-  margin-top: auto;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
   display: flex;
