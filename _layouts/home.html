@@ -1,0 +1,78 @@
+---
+layout: default
+---
+<div class="page-header">
+  <div class="page-header-left">
+    <h2>전체 글</h2>
+    <span class="post-count">{{ site.posts.size }}개의 포스트</span>
+  </div>
+  <div class="search-box">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" id="search-input" placeholder="검색..." autocomplete="off">
+  </div>
+</div>
+<div id="search-results" class="search-results"></div>
+
+<div id="post-list" class="post-list">
+  {% for post in site.posts %}
+  <article class="post-card">
+    <a href="{{ post.url | relative_url }}">
+      <h3 class="post-card-title">{{ post.title }}</h3>
+      {% if post.excerpt %}
+      <p class="post-card-desc">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+      {% endif %}
+      <div class="post-card-meta">
+        <time>{{ post.date | date: "%Y. %m. %d" }}</time>
+        {% if post.tags.size > 0 %}
+        <div class="post-card-tags">
+          {% include tags.html tags=post.tags %}
+        </div>
+        {% endif %}
+      </div>
+    </a>
+  </article>
+  {% else %}
+  <p class="empty">아직 포스트가 없습니다.</p>
+  {% endfor %}
+</div>
+
+<script>
+(function() {
+  var data = null;
+  var input = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  var postList = document.getElementById('post-list');
+
+  input.addEventListener('focus', function() {
+    if (!data) {
+      fetch('{{ "/search.json" | relative_url }}')
+        .then(function(r) { return r.json(); })
+        .then(function(d) { data = d; });
+    }
+  });
+
+  input.addEventListener('input', function() {
+    var q = this.value.trim().toLowerCase();
+    if (!q || !data) {
+      results.innerHTML = '';
+      results.style.display = 'none';
+      postList.style.display = '';
+      return;
+    }
+    postList.style.display = 'none';
+    var matches = data.filter(function(p) {
+      return p.title.toLowerCase().indexOf(q) !== -1 ||
+             p.content.toLowerCase().indexOf(q) !== -1 ||
+             p.tags.join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    if (matches.length === 0) {
+      results.innerHTML = '<div class="search-empty">결과 없음</div>';
+    } else {
+      results.innerHTML = matches.map(function(p) {
+        return '<a href="' + p.url + '" class="search-item"><span class="search-item-title">' + p.title + '</span><span class="search-item-date">' + p.date + '</span></a>';
+      }).join('');
+    }
+    results.style.display = 'block';
+  });
+})();
+</script>

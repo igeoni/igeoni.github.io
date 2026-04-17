@@ -1,0 +1,10 @@
+<header class="site-header">
+  <nav class="nav-container">
+    <a class="site-title" href="{{ "/" | relative_url }}">이건.log</a>
+    <ul class="nav-links">
+      <li><a href="{{ "/" | relative_url }}" {% if page.url == "/" %}class="active"{% endif %}>posts</a></li>
+      <li><a href="{{ "/about" | relative_url }}" {% if page.url contains "about" %}class="active"{% endif %}>about</a></li>
+      <li><a href="https://github.com/igeoni" target="_blank" rel="noopener">github</a></li>
+    </ul>
+  </nav>
+</header>
