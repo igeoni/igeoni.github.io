@@ -237,19 +237,16 @@ a { color: inherit; text-decoration: none; }
 /* Visitor counter */
 .visitor-counter {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 1.5rem;
+  justify-content: center;
+  margin-top: 0.75rem;
 }
 
-.visitor-counter img {
+.visitor-counter img,
+.visitor-counter svg {
   height: 20px;
   border-radius: 3px;
+  display: block;
 }
-
-.visitor-counter + .sidebar-footer { margin-top: 1rem; }
 
 /* Comments */
 .comments {
@@ -260,8 +257,12 @@ a { color: inherit; text-decoration: none; }
 
 /* Sidebar footer */
 .sidebar-footer {
+  margin-top: auto;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
+}
+
+.sidebar-footer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;

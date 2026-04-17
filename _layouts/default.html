@@ -41,17 +41,15 @@
           소개
         </a>
       </nav>
-      <div class="visitor-counter">
-        <a href="https://hits.sh/igeoni.github.io/" target="_blank" rel="noopener">
-          <img src="https://hits.sh/igeoni.github.io.svg?view=today-total&style=flat-square&label=visitors&color=3b82f6&labelColor=555555" alt="visitors">
-        </a>
-      </div>
       <div class="sidebar-footer">
-        <button class="theme-toggle" onclick="toggleTheme()" title="다크 모드 전환">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-        <span>© {{ site.time | date: "%Y" }} Geoni Lee</span>
+        <div class="sidebar-footer-top">
+          <button class="theme-toggle" onclick="toggleTheme()" title="다크 모드 전환">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <span>© {{ site.time | date: "%Y" }} Geoni Lee</span>
+        </div>
+        <div class="visitor-counter" id="visitor-counter"></div>
       </div>
     </aside>
     <div class="content-wrap">
@@ -72,6 +70,27 @@
         document.documentElement.setAttribute('data-theme', saved);
       } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
         document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+
+    (async function loadVisitorCounter() {
+      const el = document.getElementById('visitor-counter');
+      if (!el) return;
+      const CACHE = 'visitor_badge_svg';
+      const SESSION = 'visitor_counted';
+      const INC_URL = 'https://hits.sh/igeoni.github.io.svg?view=today-total&style=flat-square&label=visitors&color=3b82f6&labelColor=555555';
+      try {
+        if (!sessionStorage.getItem(SESSION)) {
+          const res = await fetch(INC_URL);
+          const svg = await res.text();
+          localStorage.setItem(CACHE, svg);
+          sessionStorage.setItem(SESSION, '1');
+          el.innerHTML = svg;
+        } else {
+          el.innerHTML = localStorage.getItem(CACHE) || '';
+        }
+      } catch (e) {
+        el.innerHTML = '<img src="' + INC_URL + '" alt="visitors">';
       }
     })();
   </script>
